@@ -15,6 +15,7 @@ Match user prompt intent to the appropriate skill:
 | **Verify company by NIP / REGON, VAT whitelist, bank account split payment** | `biala-lista` | `scripts/biala_lista.py` | `"sprawdź NIP 5260250274"`, `"status VAT firmy"` |
 | **Check court register (KRS), board members, proxies, contract signing rules** | `krs` | `scripts/krs.py` | `"kto może podpisać umowę w KRS 0000006865"` |
 | **NBP exchange rates (EUR/USD...), Art. 31a VAT tax invoice calculation, gold** | `nbp` | `scripts/nbp.py` | `"kurs EUR z NBP do faktury z 2026-09-25"` |
+| **Statutory interest on late payments (KC and B2B commercial), rate history, EUR 40/70/100 compensation** | `odsetki` | `scripts/odsetki.py` | `"ile odsetek za fakturę po terminie"`, `"rekompensata 40 euro"` |
 | **Working days, public holidays, working-time norm, ZUS/PIT/CIT/VAT deadlines, payment terms (offline)** | `terminy` | `scripts/terminy.py` | `"ile dni roboczych w październiku"`, `"do kiedy ZUS"`, `"termin VAT"` |
 | **Track InPost parcel, find Paczkomat lockers by code, address, or GPS** | `inpost` | `scripts/inpost.py` | `"gdzie jest moja paczka InPost"`, `"najbliższy paczkomat"` |
 | **Search Polish film/series ratings, reviews, cast, premiere, VOD streaming** | `filmweb` | `scripts/filmweb.py` | `"jaka ocena filmu na Filmwebie"`, `"gdzie obejrzę"` |
