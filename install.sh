@@ -101,7 +101,12 @@ try:
         if len(tops) != 1:
             raise ValueError("Archive must contain exactly one top-level directory")
         top = tops.pop()
-        archive.extractall(str(root), members=[m for m in members if m.name.startswith(top)])
+        selected = [m for m in members if m.name.startswith(top)]
+        # Python 3.12+ warns without an explicit filter; "data" also blocks unsafe entries.
+        if hasattr(tarfile, "data_filter"):
+            archive.extractall(str(root), members=selected, filter="data")
+        else:
+            archive.extractall(str(root), members=selected)
     if not (root / top / "scripts" / "cli.py").is_file():
         raise ValueError("Missing catalogue CLI")
 except (OSError, tarfile.TarError, ValueError) as exc:
