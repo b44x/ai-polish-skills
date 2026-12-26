@@ -41,7 +41,7 @@ Paths are relative to the caller's working directory, not the checkout. `--globa
 
 ## Sources and updates
 
-Running the wrapper from a checkout uses that checkout, including uncommitted changes. Running the published script through `curl | bash` downloads `main` to a temporary directory and uses the same Python CLI. Remote use requires curl and network access, including remote discovery and help. Temporary downloads are removed on normal exit, failures and handled interrupts.
+Running the wrapper from a checkout uses that checkout, including uncommitted changes. Running the published script through `curl | bash` downloads `main` (or `--ref <tag|commit>`) to a temporary directory and uses the same Python CLI. `--sha256 <hex>` makes the bootstrap refuse an archive with a different digest (exit 69, nothing unpacked); without it the digest is reported on stderr. Both options are bootstrap-only, are stripped before the CLI sees the arguments, and are refused with exit 64 in a checkout. See [security.md](security.md). Remote use requires curl and network access, including remote discovery and help. Temporary downloads are removed on normal exit, failures and handled interrupts.
 
 `update` copies only skills that both exist in the selected destination and are known to the source catalogue. Unrelated directories are left untouched. It never pulls Git changes. To update from a newer checkout, update the checkout first; to update from published `main`:
 

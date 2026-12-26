@@ -60,12 +60,14 @@ Oficjalny rejestr i katalog otwartych skilli dla agentów sztucznej inteligencji
 | [`filmweb`](skills/filmweb/SKILL.md) | **Filmweb** `[entertainment]` | Baza filmów, seriali, ocen krytyków/widzów, obsada, daty premier oraz platformy VOD z cenami w PLN. | Filmweb.pl (🔗 reverse-engineered API) |
 | [`imgw`](skills/imgw/SKILL.md) | **IMGW-PIB Pogoda i Alerty** `[public_data]` | Oficjalne dane pogodowe (temperatura, ciśnienie, wiatr, opady) z 62 stacji w Polsce, ostrzeżenia meteo/hydro oraz stany rzek. | IMGW-PIB (🏛 oficjalne API) |
 | [`inpost`](skills/inpost/SKILL.md) | **InPost & Paczkomaty** `[logistics]` | Śledzenie paczek po 24-cyfrowym numerze, wyszukiwarka Paczkomatów po kodzie, ulicy, mieście lub GPS z odległością. | InPost ShipX (🔗 public API) |
+| [`kontrahent`](skills/kontrahent/SKILL.md) | **Kontrahent przed przelewem** `[finance]` | Status VAT na wskazany dzień, aktualny KRS, zgodność identyfikatorów i opcjonalna weryfikacja rachunku. | MF / KRS — oficjalne API |
 | [`krs`](skills/krs/SKILL.md) | **Krajowy Rejestr Sądowy** `[legal]` | Odpisy spółek i fundacji, skład zarządu, prokurenci, kapitał zakładowy oraz zasady reprezentacji (kto może podpisać umowę). | Ministerstwo Sprawiedliwości (🏛 oficjalne API) |
 | [`leki`](skills/leki/SKILL.md) | **Leki — rejestr i ulotki** `[health]` | Wyszukiwanie nazw i substancji, opakowania po GTIN/EAN oraz oficjalne ulotki i ChPL; z datą rejestru | RPL — URPL / Centrum e-Zdrowia (oficjalny eksport XML) |
 | [`moja-gmina`](skills/moja-gmina/SKILL.md) | **Moja gmina — dane GUS BDL** `[public_data]` | Wyszukiwanie jednostek i wskaźników, porównania na wspólny rok i poziom terytorialny. Zachowuje jednostki miary i oznaczenia braków danych. | Główny Urząd Statystyczny (🏛 oficjalne API BDL) |
 | [`nbp`](skills/nbp/SKILL.md) | **Narodowy Bank Polski** `[finance]` | Średnie kursy walut (tabela A i B), ceny złota oraz przeliczanie faktur walutowych na PLN wg art. 31a ustawy o VAT. | Narodowy Bank Polski (🏛 oficjalne API) |
 | [`nfz`](skills/nfz/SKILL.md) | **NFZ Kolejki i Czas Oczekiwania (PCUŚ)** `[health]` | Oficjalne dane o czasie oczekiwania na świadczenia (rezonans, tomografia, poradnie), liczba oczekujących, tryb stabilny i pilny oraz wyszukiwanie placówek w promieniu km. | Narodowy Fundusz Zdrowia (🏛 oficjalne API) |
 | [`nieruchomosci`](skills/nieruchomosci/SKILL.md) | **Ceny transakcyjne nieruchomości** `[public_data]` | Transakcje RCN w wybranej okolicy; rodzaj nieruchomości, ceny, powierzchnie i udziały. Porównania z jawnymi ograniczeniami danych. | GUGiK / Geoportal RCN (🏛 oficjalna usługa WFS) |
+| [`odsetki`](skills/odsetki/SKILL.md) | **Odsetki ustawowe i w transakcjach handlowych** `[finance]` | Odsetki za opóźnienie (KC), kapitałowe i w transakcjach handlowych z historii stóp NBP, z podziałem na okresy, przesunięciem terminu z dnia wolnego (art. 115 KC) i rekompensatą 40/70/100 EUR po kursie NBP. | Narodowy Bank Polski (🏛 oficjalne dane) |
 | [`odjazdy`](skills/odjazdy/SKILL.md) | **Odjazdy komunikacji miejskiej** `[utilities]` | Przystanki i odjazdy w Gdańsku, Poznaniu i Szczecinie. Rozróżnia prognozy na żywo od rozkładu; zakres danych zależy od miasta. | ZTM Gdańsk, ZTM Poznań / PEKA, ZDiTM Szczecin (🏛 źródła operatorów) |
 | [`ostrzezenia-gis`](skills/ostrzezenia-gis/SKILL.md) | **Ostrzeżenia GIS** `[health]` | Przeglądanie i wyszukiwanie opublikowanych ostrzeżeń oraz odczyt treści z danymi partii. Wynik podaje zakres przeszukanych komunikatów; brak trafienia nie potwierdza bezpieczeństwa produktu. | GIS / gov.pl (🏛 oficjalne komunikaty HTML) |
 | [`otwarte-dane`](skills/otwarte-dane/SKILL.md) | **Wyszukiwarka danych** `[public_data]` | Zbiory, zasoby, daty i warunki ponownego wykorzystania | dane.gov.pl — oficjalne API |
@@ -77,7 +79,7 @@ Oficjalny rejestr i katalog otwartych skilli dla agentów sztucznej inteligencji
 | [`solid-jobs`](skills/solid-jobs/SKILL.md) | **SOLID.Jobs — oferty i widełki** `[general]` | Oferty SOLID.Jobs, zdalność, osobne kwoty B2B/UoP i statystyki portalu | SOLID.Jobs — oficjalne API |
 | [`terminy`](skills/terminy/SKILL.md) | **Terminy, dni robocze i święta** `[utilities]` | Dni robocze, święta (z Wigilią), wymiar czasu pracy (art. 130 KP), terminy płatności oraz terminy ZUS, PIT, CIT, VAT i PPK przesuwane z weekendów i świąt. Działa offline. | Przepisy prawa (📚 dane statyczne, z podstawą prawną) |
 
-Nowe zastosowania: „znajdź działkę po GPS”, „wyszukaj ostrzeżenie o partii produktu” i „odczytaj skład po kodzie kreskowym”. [Prompty i scenariusze demo CERT / smog / przetargi](docs/demo/new-skills-launch.md) · [zapis rzeczywistych uruchomień](docs/demo/demo_data.json). Film pokazuje wszystkie 26 skilli — po jednym przykładzie na każdy skill.
+Nowe zastosowania: „znajdź działkę po GPS”, „wyszukaj ostrzeżenie o partii produktu” i „odczytaj skład po kodzie kreskowym”. [Prompty i scenariusze demo CERT / smog / przetargi](docs/demo/new-skills-launch.md) · [zapis rzeczywistych uruchomień](docs/demo/demo_data.json). Film pokazuje po jednym przykładzie dla 26 skilli z wydania v0.13.0.
 
 
 ## Nowe scenariusze: praca, adresy i dane
@@ -146,18 +148,24 @@ python3 scripts/cli.py info krs
 
 ### 1. Automatyczny instalator (zalecany)
 
-Zainstaluj wszystkie lub wybrane skille jednym poleceniem:
+Zacznij od jednego skilla, którego potrzebujesz:
 
 ```bash
+# Instalacja wybranych skilli (zalecane: tylko te, których używasz)
+curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s biala-lista krs
+
+# Instalacja przypiętego wydania ze sprawdzeniem sumy SHA-256 archiwum
+curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/v0.13.0/install.sh \
+  | bash -s -- --ref v0.13.0 --sha256 <sha256> biala-lista
+
 # Instalacja wszystkich skilli w bieżącym projekcie
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash
-
-# Instalacja tylko wybranego skilla (np. inpost, biala-lista)
-curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s inpost biala-lista
 
 # Instalacja globalna (dla Google Antigravity: ~/.gemini/config/skills)
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s -- --global
 ```
+
+**Bezpieczeństwo:** [zobacz kod instalatora](install.sh) przed uruchomieniem albo pobierz go i uruchom lokalnie zamiast potoku `| bash`. Bez `--ref` instalator pobiera gałąź `main` i wypisuje na stderr sumę SHA-256 archiwum; z `--sha256` przy niezgodności nic nie instaluje. Skille nie wysyłają telemetrii — każdy łączy się tylko z publicznym źródłem danych, przesyłając parametry zapytania. [Lista hostów dla każdego skilla i szczegóły](docs/security.md).
 
 Wymagania: Bash, Python 3.8+ i curl (przy pobieraniu z sieci). Domyślny katalog to `.claude/skills`, gdy w bieżącym projekcie istnieje `.claude`; w przeciwnym razie `.agents/skills`. Możesz wybrać `--claude`, `--agents` albo `--dir <ścieżka>`. Historyczne `--global` nadal wskazuje `~/.gemini/config/skills`.
 

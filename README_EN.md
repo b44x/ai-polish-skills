@@ -60,12 +60,14 @@ Official open-source registry and catalog of AI agent skills tailored for the **
 | [`filmweb`](skills/filmweb/SKILL.md) | **Filmweb** `[entertainment]` | Polish film and series database, ratings, cast, premiere dates, and VOD streaming providers with prices in PLN. | Filmweb.pl (🔗 reverse-engineered API) |
 | [`imgw`](skills/imgw/SKILL.md) | **IMGW-PIB Weather & Alerts** `[public_data]` | Official Polish weather observations (temp, pressure, wind, rain) from 62 synoptic stations, meteo/hydro alerts, and river levels. | IMGW-PIB (🏛 official API) |
 | [`inpost`](skills/inpost/SKILL.md) | **InPost & Paczkomaty** `[logistics]` | Parcel tracking by 24-digit tracking number, locker locator by code, address, city, or GPS coordinates with distance. | InPost ShipX (🔗 public API) |
+| [`kontrahent`](skills/kontrahent/SKILL.md) | **Contractor check before a transfer** `[finance]` | Dated VAT status, current KRS extract, identifier comparison and optional bank account check. | MF / KRS — official APIs |
 | [`krs`](skills/krs/SKILL.md) | **Krajowy Rejestr Sądowy** `[legal]` | Court register extracts for companies and foundations, board members, share capital, and signing authority rules. | Ministry of Justice (🏛 official API) |
 | [`leki`](skills/leki/SKILL.md) | **Medicines and official leaflets** `[health]` | Names, active substances, package GTINs and official leaflet/SmPC links, with the registry date | RPL — URPL / Centrum e-Zdrowia (official XML export) |
 | [`moja-gmina`](skills/moja-gmina/SKILL.md) | **GUS Local Statistics** `[public_data]` | Search territorial units and indicators, compare a common year and geographic level, preserving measurement units and missing-data attributes. | Statistics Poland (🏛 official BDL API) |
 | [`nbp`](skills/nbp/SKILL.md) | **Narodowy Bank Polski** `[finance]` | Average exchange rates (Tables A & B), gold prices, and tax invoice calculation according to Art. 31a Polish VAT Act. | Narodowy Bank Polski (🏛 official API) |
 | [`nfz`](skills/nfz/SKILL.md) | **NFZ Healthcare Queues (PCUŚ)** `[health]` | Official data on estimated waiting times (MRI, CT, clinics), awaiting patients count, urgent/stable cases, and radius clinic search. | National Health Fund (NFZ) (🏛 official API) |
 | [`nieruchomosci`](skills/nieruchomosci/SKILL.md) | **Property Transaction Prices** `[public_data]` | Recorded RCN sales around a location, with property types, prices, areas and ownership shares. Comparisons expose data limitations. | GUGiK / Geoportal RCN (🏛 official WFS) |
+| [`odsetki`](skills/odsetki/SKILL.md) | **Statutory & Commercial Late-Payment Interest** `[finance]` | KC late-payment, capital and B2B commercial interest from NBP reference-rate history, split into rate periods, with the art. 115 KC deadline shift and EUR 40/70/100 compensation at the NBP rate. | National Bank of Poland (🏛 official data) |
 | [`odjazdy`](skills/odjazdy/SKILL.md) | **Urban Departures** `[utilities]` | Stops and departures in Gdańsk, Poznań and Szczecin. Distinguishes real-time estimates from schedules; available features depend on the city. | ZTM Gdańsk, ZTM Poznań / PEKA, ZDiTM Szczecin (🏛 operator sources) |
 | [`ostrzezenia-gis`](skills/ostrzezenia-gis/SKILL.md) | **GIS Product Warnings** `[health]` | Browse and search published warnings and read notice text with batch details. Reports search coverage; no match is not evidence that a product is safe. | Chief Sanitary Inspectorate / gov.pl (🏛 official HTML notices) |
 | [`otwarte-dane`](skills/otwarte-dane/SKILL.md) | **Open data discovery** `[public_data]` | Datasets, resources, update dates and reuse conditions | dane.gov.pl — official API |
@@ -77,11 +79,11 @@ Official open-source registry and catalog of AI agent skills tailored for the **
 | [`solid-jobs`](skills/solid-jobs/SKILL.md) | **SOLID.Jobs offers and salary ranges** `[general]` | SOLID.Jobs offers, remote filtering, separate contract pay and provider statistics | SOLID.Jobs — official API |
 | [`terminy`](skills/terminy/SKILL.md) | **Terminy, dni robocze i święta** `[utilities]` | Working days, public holidays (incl. Wigilia), working-time norm (art. 130 Labour Code), payment terms and ZUS, PIT, CIT, VAT and PPK deadlines moved off weekends and holidays. Works offline. | Polish law (📚 static data with legal citations) |
 
-The video covers all 26 skills with one real captured example per skill. Source dates remain explicit, including historical developer prices and offline calendar calculations.
+The video covers the 26 skills in v0.13.0 with one real captured example per skill. Source dates remain explicit, including historical developer prices and offline calendar calculations.
 
 [New skill prompts and launch storyboards (Polish)](docs/demo/new-skills-launch.md) · [captured live outputs](docs/demo/demo_data.json).
 
-The video shows every registered skill: 26 examples across 26 skills.
+The video contains 26 examples from v0.13.0.
 
 
 ## New workflows: jobs, addresses and data
@@ -159,9 +161,15 @@ curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.
 # Install specific skills only (e.g. inpost, biala-lista)
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s inpost biala-lista
 
+# Pinned release with SHA-256 verification of the downloaded archive
+curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/v0.13.0/install.sh \
+  | bash -s -- --ref v0.13.0 --sha256 <sha256> biala-lista
+
 # Global install (for Google Antigravity: ~/.gemini/config/skills)
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s -- --global
 ```
+
+**Security:** [read the installer](install.sh) first, or download it and run it locally instead of piping into Bash. Without `--ref` the installer fetches `main` and prints the archive SHA-256 on stderr; with `--sha256` a mismatch installs nothing. Skills send no telemetry: each contacts only its public data source with the query parameters. [Per-skill host list and details](docs/security.md).
 
 Requirements: Bash, Python 3.8+ and curl (for remote downloads). The default target is `.claude/skills` when `.claude` exists in the current project, otherwise `.agents/skills`. Select `--claude`, `--agents` or `--dir <path>` explicitly if needed. Legacy `--global` still targets `~/.gemini/config/skills`.
 

@@ -1,7 +1,7 @@
 ---
 name: nieruchomosci
 display_name: Nieruchomości — ceny transakcyjne RCN
-version: 1.0.0
+version: 1.0.1
 description: >-
   Search actual Polish property transaction records from the official RCN register around coordinates or in a bounding box. Inspect residential units, buildings and plots; filter deed dates, market and area. Use for "za ile sprzedano mieszkania w okolicy", "ceny transakcyjne", "RCN", "sprzedaż działek". Does not search current advertisements or produce a property valuation.
 category: public_data
@@ -18,7 +18,7 @@ official: true
 homepage: https://www.geoportal.gov.pl/
 documentation: https://www.geoportal.gov.pl/pl/dane/rejestr-cen-nieruchomosci-rcn/
 rate_limit: Not published; bounded queries, at most 10 pages per run; HTTP 429 stops the command.
-last_verified: 2026-11-05
+last_verified: 2026-12-25
 tags:
   - nieruchomosci
   - mieszkania
@@ -62,6 +62,6 @@ The central RCN WFS service is temporary. Counties supply different coverage wit
 
 ## Output and exit codes
 
-Success: JSON on stdout, exit `0`. Errors: JSON on stderr, exit `2` for no sampled records, `64` for invalid parameters or `69` for API/network failures. `--help` and `-h` return `0`. HTTP/format failures stop the command; there is no retry loop.
+Success: JSON on stdout, exit `0`. Errors: JSON on stderr, exit `2` for no sampled records, `64` for invalid parameters or `69` for API/network failures. `--help` and `-h` return `0`. Each page is retried up to twice (after 1 s and 2.5 s) when the service returns its intermittent MapServer HTML error page, HTTP 5xx or a connection error; any other HTTP or format failure stops the command immediately.
 
 Read [references/output.md](references/output.md) for the schema and technical notes. Source: [official data description](https://www.geoportal.gov.pl/pl/dane/rejestr-cen-nieruchomosci-rcn/).
