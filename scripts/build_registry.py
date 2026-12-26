@@ -26,6 +26,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from manifest import load_skill_manifest, validate_manifest
+from search_index import registry_search_metadata
 
 
 def build_registry_data(skills_dir: Path) -> Dict[str, Any]:
@@ -99,6 +100,8 @@ def build_registry_data(skills_dir: Path) -> Dict[str, Any]:
         "skills_count": len(skills_list),
         "categories": categories,
         "skills": skills_list,
+        # Same Polish stemming/synonym rules as `cli.py search`, for the website.
+        "search": registry_search_metadata(),
     }
     return registry_obj
 

@@ -10,7 +10,7 @@
       "name": "polskie-skille",
       "displayName": "Polskie Skille (all skills)",
       "source": "./",
-      "description": "All 27 Polish skills: Adresy — geokodowanie GUGiK, Apteki — adresy, kontakt i status rejestru, Biała Lista Podatników VAT, Ceny deweloperów — historia ceny mieszkania, CERT Polska — podejrzane linki, Działki — lokalizacja i granice ULDK, Energia — ceny RCE z PSE, Filmweb, IMGW-PIB Pogoda i Ostrzeżenia, InPost & Paczkomaty, Kontrahent przed przelewem — VAT, KRS i rachunek, Krajowy Rejestr Sądowy (KRS), Leki — rejestr, opakowania i oficjalne ulotki, Moja gmina — statystyki GUS BDL, Narodowy Bank Polski (NBP), NFZ Kolejki i Czas Oczekiwania (PCUŚ), Nieruchomości — ceny transakcyjne RCN, Odjazdy — Gdańsk, Poznań i Szczecin, Ostrzeżenia GIS — produkty i partie, Otwarte dane — wyszukiwarka dane.gov.pl, Prawo (ISAP / Dziennik Ustaw), Produkty — skład i etykiety żywności, Przetargi — ogłoszenia BZP, Sejm Rzeczypospolitej Polskiej, Smog — jakość powietrza GIOŚ, SOLID.Jobs — oferty pracy i widełki, Terminy, dni robocze i święta.",
+      "description": "All 28 Polish skills: Adresy — geokodowanie GUGiK, Apteki — adresy, kontakt i status rejestru, Biała Lista Podatników VAT, Ceny deweloperów — historia ceny mieszkania, CERT Polska — podejrzane linki, Działki — lokalizacja i granice ULDK, Energia — ceny RCE z PSE, Filmweb, IMGW-PIB Pogoda i Ostrzeżenia, InPost & Paczkomaty, Kontrahent przed przelewem — VAT, KRS i rachunek, Krajowy Rejestr Sądowy (KRS), Leki — rejestr, opakowania i oficjalne ulotki, Moja gmina — statystyki GUS BDL, Narodowy Bank Polski (NBP), NFZ Kolejki i Czas Oczekiwania (PCUŚ), Nieruchomości — ceny transakcyjne RCN, Odjazdy — Gdańsk, Poznań i Szczecin, Odsetki ustawowe, za opóźnienie i w transakcjach handlowych, Ostrzeżenia GIS — produkty i partie, Otwarte dane — wyszukiwarka dane.gov.pl, Prawo (ISAP / Dziennik Ustaw), Produkty — skład i etykiety żywności, Przetargi — ogłoszenia BZP, Sejm Rzeczypospolitej Polskiej, Smog — jakość powietrza GIOŚ, SOLID.Jobs — oferty pracy i widełki, Terminy, dni robocze i święta.",
       "skills": [
         "./skills/adresy",
         "./skills/apteki",
@@ -30,6 +30,7 @@
         "./skills/nfz",
         "./skills/nieruchomosci",
         "./skills/odjazdy",
+        "./skills/odsetki",
         "./skills/ostrzezenia-gis",
         "./skills/otwarte-dane",
         "./skills/prawo",
@@ -74,7 +75,9 @@
         "nfz",
         "nieruchomosci",
         "odjazdy",
+        "odsetki",
         "oferty-pracy",
+        "opóźnienie",
         "ostrzezenia",
         "otwarte-dane",
         "paczkomaty",
@@ -443,6 +446,25 @@
         "gdansk",
         "poznan",
         "szczecin"
+      ]
+    },
+    {
+      "name": "odsetki",
+      "displayName": "Odsetki ustawowe, za opóźnienie i w transakcjach handlowych",
+      "source": "./skills/odsetki",
+      "description": "Calculate Polish statutory interest on a late payment from official NBP reference-rate history: KC late-payment interest (ref + 5.5 pp), capital interest (ref + 3.5 pp) and B2B commercial late-payment interest (ref + 10 pp, half-year rule), split into rate periods, with the art.",
+      "homepage": "https://github.com/b44x/ai-polish-skills/tree/main/skills/odsetki",
+      "repository": "https://github.com/b44x/ai-polish-skills",
+      "license": "MIT",
+      "category": "finance",
+      "tags": [
+        "odsetki",
+        "opóźnienie",
+        "faktura",
+        "windykacja",
+        "stopa referencyjna",
+        "rekompensata",
+        "transakcje handlowe"
       ]
     },
     {

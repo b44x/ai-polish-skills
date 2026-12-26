@@ -4,7 +4,7 @@
   "description": "Oficjalny rejestr polskich skilli dla agentów AI (Claude Code, Cursor, Windsurf, Antigravity)",
   "homepage": "https://polskieskille.pl",
   "repository": "https://github.com/b44x/ai-polish-skills",
-  "skills_count": 27,
+  "skills_count": 28,
   "categories": [
     {
       "name": "public_data",
@@ -12,7 +12,7 @@
     },
     {
       "name": "finance",
-      "count": 4
+      "count": 5
     },
     {
       "name": "health",
@@ -736,7 +736,7 @@
     {
       "name": "nieruchomosci",
       "display_name": "Nieruchomości — ceny transakcyjne RCN",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Search actual Polish property transaction records from the official RCN register around coordinates or in a bounding box. Inspect residential units, buildings and plots; filter deed dates, market and area. Use for \"za ile sprzedano mieszkania w okolicy\", \"ceny transakcyjne\", \"RCN\", \"sprzedaż działek\". Does not search current advertisements or produce a property valuation.",
       "category": "public_data",
       "language": "pl",
@@ -752,7 +752,7 @@
       "homepage": "https://www.geoportal.gov.pl/",
       "documentation": "https://www.geoportal.gov.pl/pl/dane/rejestr-cen-nieruchomosci-rcn/",
       "rate_limit": "Not published; bounded queries, at most 10 pages per run; HTTP 429 stops the command.",
-      "last_verified": "2026-11-05",
+      "last_verified": "2026-12-25",
       "tags": [
         "nieruchomosci",
         "mieszkania",
@@ -820,6 +820,48 @@
         "resources/poznan-stops.json",
         "resources/szczecin-departures.json",
         "scripts/odjazdy.py"
+      ]
+    },
+    {
+      "name": "odsetki",
+      "display_name": "Odsetki ustawowe, za opóźnienie i w transakcjach handlowych",
+      "version": "1.0.0",
+      "description": "Calculate Polish statutory interest on a late payment from official NBP reference-rate history: KC late-payment interest (ref + 5.5 pp), capital interest (ref + 3.5 pp) and B2B commercial late-payment interest (ref + 10 pp, half-year rule), split into rate periods, with the art. 115 KC deadline shift and the EUR 40/70/100 recovery compensation converted at the NBP rate. Use for \"ile odsetek za fakturę\", \"odsetki za opóźnienie\", \"odsetki w transakcjach handlowych\", \"rekompensata 40 euro\", \"stopa odsetek ustawowych\".",
+      "category": "finance",
+      "language": "pl",
+      "country": "PL",
+      "license": "MIT",
+      "author": "Michell Hoduń (https://github.com/b44x)",
+      "repository": "https://github.com/b44x/ai-polish-skills",
+      "network": true,
+      "authentication": "none",
+      "source": "Narodowy Bank Polski (stopy procentowe, kursy walut)",
+      "source_type": "official_api",
+      "official": true,
+      "homepage": "https://nbp.pl/polityka-pieniezna/decyzje-rpp/podstawowe-stopy-procentowe-archiwum/",
+      "documentation": "https://api.nbp.pl/",
+      "rate_limit": "fair use",
+      "last_verified": "2026-12-25",
+      "tags": [
+        "odsetki",
+        "opóźnienie",
+        "faktura",
+        "windykacja",
+        "stopa referencyjna",
+        "rekompensata",
+        "transakcje handlowe"
+      ],
+      "compatibility": "Python 3.8+ (standard library only).",
+      "entrypoint": "scripts/odsetki.py",
+      "skill_md_url": "https://raw.githubusercontent.com/b44x/ai-polish-skills/main/skills/odsetki/SKILL.md",
+      "install": {
+        "curl": "curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s odsetki",
+        "cli": "python3 scripts/cli.py install odsetki",
+        "target_dir": ".agents/skills/odsetki"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/odsetki.py"
       ]
     },
     {
@@ -1219,5 +1261,294 @@
         "scripts/terminy.py"
       ]
     }
-  ]
+  ],
+  "search": {
+    "normalization": "lowercase; fold Polish diacritics (ą→a, ł→l, ż→z …); drop punctuation",
+    "min_stem_length": 4,
+    "suffixes": [
+      "owiach",
+      "owego",
+      "owemu",
+      "owych",
+      "owymi",
+      "iach",
+      "iami",
+      "iego",
+      "iemu",
+      "iowi",
+      "owie",
+      "ach",
+      "ami",
+      "ego",
+      "emu",
+      "ich",
+      "iej",
+      "iem",
+      "imi",
+      "iom",
+      "iow",
+      "owa",
+      "owe",
+      "owi",
+      "owy",
+      "ych",
+      "ymi",
+      "ej",
+      "em",
+      "ia",
+      "ie",
+      "ii",
+      "iu",
+      "ji",
+      "om",
+      "ow",
+      "a",
+      "e",
+      "i",
+      "o",
+      "u",
+      "y"
+    ],
+    "synonyms": [
+      [
+        "oszustwo",
+        "oszust",
+        "scam",
+        "phishing",
+        "wyłudzenie",
+        "podejrzany link",
+        "fałszywa strona",
+        "sms",
+        "dopłata"
+      ],
+      [
+        "przelew",
+        "płatność",
+        "zapłata",
+        "rachunek",
+        "konto bankowe",
+        "iban",
+        "numer konta",
+        "split payment"
+      ],
+      [
+        "kontrahent",
+        "firma",
+        "spółka",
+        "przedsiębiorca",
+        "dostawca",
+        "klient"
+      ],
+      [
+        "mieszkanie",
+        "lokal",
+        "nieruchomość",
+        "dom",
+        "apartament",
+        "deweloper"
+      ],
+      [
+        "cena",
+        "koszt",
+        "kwota",
+        "ile kosztuje",
+        "wycena"
+      ],
+      [
+        "paczka",
+        "przesyłka",
+        "kurier",
+        "paczkomat",
+        "inpost"
+      ],
+      [
+        "pogoda",
+        "temperatura",
+        "deszcz",
+        "wiatr",
+        "prognoza",
+        "burza",
+        "upał",
+        "mróz"
+      ],
+      [
+        "smog",
+        "powietrze",
+        "pył",
+        "pm10",
+        "pm2.5",
+        "zanieczyszczenie"
+      ],
+      [
+        "lekarz",
+        "przychodnia",
+        "szpital",
+        "kolejka",
+        "nfz",
+        "wizyta",
+        "badanie",
+        "specjalista"
+      ],
+      [
+        "lek",
+        "lekarstwo",
+        "tabletki",
+        "ulotka",
+        "apteka",
+        "farmaceuta"
+      ],
+      [
+        "ustawa",
+        "przepis",
+        "prawo",
+        "kodeks",
+        "artykuł",
+        "dziennik ustaw",
+        "rozporządzenie"
+      ],
+      [
+        "sejm",
+        "poseł",
+        "posłanka",
+        "głosowanie",
+        "parlament",
+        "projekt ustawy"
+      ],
+      [
+        "kurs",
+        "waluta",
+        "euro",
+        "eur",
+        "dolar",
+        "usd",
+        "frank",
+        "nbp"
+      ],
+      [
+        "odsetki",
+        "opóźnienie",
+        "zaległość",
+        "dług",
+        "windykacja",
+        "przeterminowana faktura",
+        "stopa referencyjna"
+      ],
+      [
+        "termin",
+        "deadline",
+        "dzień roboczy",
+        "święto",
+        "kalendarz",
+        "do kiedy"
+      ],
+      [
+        "podatek",
+        "pit",
+        "cit",
+        "vat",
+        "zus",
+        "urząd skarbowy"
+      ],
+      [
+        "faktura",
+        "fv",
+        "rozliczenie",
+        "księgowość"
+      ],
+      [
+        "przetarg",
+        "zamówienie publiczne",
+        "bzp",
+        "oferta przetargowa"
+      ],
+      [
+        "praca",
+        "oferta pracy",
+        "wynagrodzenie",
+        "pensja",
+        "zarobki",
+        "rekrutacja"
+      ],
+      [
+        "film",
+        "serial",
+        "kino",
+        "ocena",
+        "recenzja",
+        "vod",
+        "netflix"
+      ],
+      [
+        "autobus",
+        "tramwaj",
+        "przystanek",
+        "odjazd",
+        "komunikacja miejska",
+        "rozkład jazdy"
+      ],
+      [
+        "prąd",
+        "energia",
+        "elektryczność",
+        "taryfa",
+        "kwh"
+      ],
+      [
+        "działka",
+        "grunt",
+        "ewidencja gruntów",
+        "kataster",
+        "geoportal"
+      ],
+      [
+        "adres",
+        "ulica",
+        "współrzędne",
+        "gps",
+        "geokodowanie",
+        "lokalizacja"
+      ],
+      [
+        "żywność",
+        "jedzenie",
+        "produkt",
+        "skład",
+        "kalorie",
+        "kod kreskowy",
+        "ean"
+      ],
+      [
+        "wycofanie",
+        "ostrzeżenie",
+        "gis",
+        "partia produktu",
+        "skażenie"
+      ],
+      [
+        "gmina",
+        "powiat",
+        "województwo",
+        "statystyka",
+        "gus",
+        "ludność",
+        "mieszkańcy"
+      ],
+      [
+        "dane",
+        "zbiór danych",
+        "open data",
+        "otwarte dane",
+        "csv",
+        "api"
+      ],
+      [
+        "zarząd",
+        "reprezentacja",
+        "prokurent",
+        "podpis",
+        "pełnomocnik",
+        "krs"
+      ]
+    ]
+  }
 }
