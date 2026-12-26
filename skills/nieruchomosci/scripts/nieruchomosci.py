@@ -9,6 +9,7 @@ import json
 import math
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -140,20 +141,45 @@ def parse_page(raw):
     return rows, root.get("timeStamp")
 
 
-def fetch_page(params):
+RETRY_DELAYS = (1.0, 2.5)
+
+
+def transient_page(raw):
+    """MapServer intermittently answers with an HTML error page instead of GML."""
+    head = raw[:600].lstrip().lower()
+    return head.startswith(b"<html") or b"mapserver message" in head
+
+
+def fetch_page(params, sleep=None, opener=None):
+    # Resolve at call time so tests can patch urllib.request.urlopen / time.sleep.
+    sleep = sleep or time.sleep
+    opener = opener or urllib.request.urlopen
     request = urllib.request.Request(BASE + "?" + urllib.parse.urlencode(params), headers={
         "User-Agent": "ai-polish-skills-nieruchomosci/1.0.0", "Accept": "application/gml+xml, application/xml"})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            raw = response.read(12 * 1024 * 1024 + 1)
-        if len(raw) > 12 * 1024 * 1024:
-            raise SkillError("Odpowiedź RCN przekracza limit 12 MiB.", "upstream_format", 69)
-        return parse_page(raw)
-    except urllib.error.HTTPError as exc:
-        raise SkillError("RCN HTTP %s; spróbuj później." % exc.code,
-                         "rate_limit" if exc.code == 429 else "upstream_error", 69)
-    except (urllib.error.URLError, OSError) as exc:
-        raise SkillError("Błąd połączenia z RCN: " + str(exc), "network_error", 69)
+    attempts = len(RETRY_DELAYS) + 1
+    for attempt in range(attempts):
+        last = attempt == attempts - 1
+        try:
+            with opener(request, timeout=30) as response:
+                raw = response.read(12 * 1024 * 1024 + 1)
+            if len(raw) > 12 * 1024 * 1024:
+                raise SkillError("Odpowiedź RCN przekracza limit 12 MiB.", "upstream_format", 69)
+            if transient_page(raw) and not last:
+                sleep(RETRY_DELAYS[attempt])
+                continue
+            return parse_page(raw)
+        except urllib.error.HTTPError as exc:
+            if exc.code in (500, 502, 503, 504) and not last:
+                sleep(RETRY_DELAYS[attempt])
+                continue
+            raise SkillError("RCN HTTP %s; spróbuj później." % exc.code,
+                             "rate_limit" if exc.code == 429 else "upstream_error", 69)
+        except (urllib.error.URLError, OSError) as exc:
+            if not last:
+                sleep(RETRY_DELAYS[attempt])
+                continue
+            raise SkillError("Błąd połączenia z RCN: " + str(exc), "network_error", 69)
+    raise SkillError("RCN nie odpowiedział poprawnie.", "upstream_error", 69)  # pragma: no cover
 
 
 def number(value):

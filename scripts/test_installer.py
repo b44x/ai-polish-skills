@@ -1,5 +1,6 @@
 """Installer behavior, rollback and piped bootstrap regression tests (offline)."""
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -201,7 +202,7 @@ class BootstrapTests(unittest.TestCase):
                 member.size = 1
                 archive.addfile(member, io.BytesIO(b'x'))
             else:
-                for name in ('cli.py', 'installer.py', 'manifest.py'):
+                for name in ('cli.py', 'installer.py', 'manifest.py', 'search_index.py'):
                     archive.add(str(ROOT / 'scripts' / name), arcname='ai-polish-skills-main/scripts/' + name)
                 archive.add(str(ROOT / 'skills' / 'nbp'), arcname='ai-polish-skills-main/skills/nbp')
         bindir = self.root / 'bin'
@@ -209,6 +210,7 @@ class BootstrapTests(unittest.TestCase):
         curl = bindir / 'curl'
         curl.write_text('#!' + sys.executable + '\nimport os,sys,shutil\n'
                         'if os.environ.get("FAIL_CURL"): sys.exit(22)\n'
+                        'open(os.environ["TEST_ARCHIVE"]+".url","w").write(sys.argv[-1])\n'
                         'shutil.copyfile(os.environ["TEST_ARCHIVE"], sys.argv[sys.argv.index("--output")+1])\n')
         curl.chmod(0o755)
         tmpdir = self.root / 'tmp'
@@ -230,6 +232,45 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.cwd / '.agents/skills/nbp/SKILL.md').is_file())
         self.assertEqual(list(tmpdir.iterdir()), [])
+
+    def test_pinned_ref_and_matching_digest_install_quietly(self):
+        self.prepare_remote()
+        digest = hashlib.sha256(Path(self.env['TEST_ARCHIVE']).read_bytes()).hexdigest()
+        result = self.run_piped('--ref', 'v1.2.3', '--sha256', digest.upper(), 'nbp', '--json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, '')
+        self.assertTrue((self.cwd / '.agents/skills/nbp/SKILL.md').is_file())
+        url = Path(self.env['TEST_ARCHIVE'] + '.url').read_text()
+        self.assertEqual(url, 'https://github.com/b44x/ai-polish-skills/archive/v1.2.3.tar.gz')
+
+    def test_unpinned_install_reports_digest_on_stderr_only(self):
+        self.prepare_remote()
+        digest = hashlib.sha256(Path(self.env['TEST_ARCHIVE']).read_bytes()).hexdigest()
+        result = self.run_piped('list', '--json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(digest, result.stderr)
+        json.loads(result.stdout)
+        self.assertTrue(Path(self.env['TEST_ARCHIVE'] + '.url').read_text().endswith('/refs/heads/main.tar.gz'))
+
+    def test_digest_mismatch_installs_nothing(self):
+        tmpdir = self.prepare_remote()
+        result = self.run_piped('--sha256', '0' * 64, 'nbp')
+        self.assertEqual(result.returncode, 69)
+        self.assertIn('mismatch', result.stderr)
+        self.assertEqual(result.stdout, '')
+        self.assertEqual(list(self.cwd.iterdir()), [])
+        self.assertEqual(list(tmpdir.iterdir()), [])
+
+    def test_invalid_ref_or_digest_is_usage_error(self):
+        self.prepare_remote()
+        for args in (['--ref', '../main', 'nbp'], ['--ref'], ['--sha256', 'abc', 'nbp'], ['--ref', 'a/b']):
+            result = self.run_piped(*args)
+            self.assertEqual(result.returncode, 64, args)
+            self.assertEqual(list(self.cwd.iterdir()), [])
+
+    def test_pinning_flags_rejected_in_checkout(self):
+        result = self.run_cli('--ref', 'v1.0.0', 'list')
+        self.assertEqual(result.returncode, 64)
 
     def test_failed_download_does_not_create_target(self):
         tmpdir = self.prepare_remote()

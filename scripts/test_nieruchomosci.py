@@ -218,6 +218,32 @@ class SearchAndContract(unittest.TestCase):
             RCN.search(args("--scan-limit", "101"), fetch)
         self.assertEqual(exc.exception.code, 69)
 
+    def test_transient_mapserver_page_is_retried(self):
+        good = (b'<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" '
+                b'numberReturned="0" timeStamp="t"></wfs:FeatureCollection>')
+        bad = b"<HTML>\n<HEAD><TITLE>MapServer Message</TITLE></HEAD></HTML>"
+        replies, sleeps = [bad, bad, good], []
+
+        def opener(request, timeout):
+            body = replies.pop(0)
+            response = mock.MagicMock()
+            response.__enter__.return_value.read.return_value = body
+            return response
+        rows, stamp = RCN.fetch_page({"count": 1}, sleep=sleeps.append, opener=opener)
+        self.assertEqual((rows, stamp), ([], "t"))
+        self.assertEqual(len(sleeps), 2)
+
+    def test_persistent_mapserver_page_fails_as_upstream(self):
+        bad = b"<HTML><TITLE>MapServer Message</TITLE></HTML>"
+
+        def opener(request, timeout):
+            response = mock.MagicMock()
+            response.__enter__.return_value.read.return_value = bad
+            return response
+        with self.assertRaises(RCN.SkillError) as exc:
+            RCN.fetch_page({"count": 1}, sleep=lambda _: None, opener=opener)
+        self.assertEqual(exc.exception.code, 69)
+
     def test_empty_is_code_two(self):
         with self.assertRaises(RCN.SkillError) as exc:
             RCN.search(args(), lambda _: ([], "date"))
@@ -247,9 +273,14 @@ class SearchAndContract(unittest.TestCase):
     def test_network_http_and_invalid_xml_errors(self):
         import urllib.error
         for error in [urllib.error.URLError("offline"), urllib.error.HTTPError(RCN.BASE, 429, "limit", {}, io.BytesIO())]:
-            with mock.patch.object(RCN.urllib.request, "urlopen", side_effect=error), self.assertRaises(RCN.SkillError) as exc:
+            with mock.patch.object(RCN.urllib.request, "urlopen", side_effect=error) as opener, \
+                    mock.patch.object(RCN.time, "sleep") as sleep, self.assertRaises(RCN.SkillError) as exc:
                 RCN.fetch_page({})
             self.assertEqual(exc.exception.code, 69)
+            # Connection errors are retried; throttling (429) never is.
+            retried = not isinstance(error, urllib.error.HTTPError)
+            self.assertEqual(opener.call_count, 3 if retried else 1)
+            self.assertEqual(sleep.call_count, 2 if retried else 0)
             if isinstance(error, urllib.error.HTTPError):
                 error.close()
 

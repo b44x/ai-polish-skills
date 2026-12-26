@@ -416,6 +416,7 @@ EXTRA_COMMANDS = {
     'leki': ('Jaki lek i ulotka odpowiadają kodowi 5909990296026?', ['barcode', '5909990296026']),
     'moja-gmina': ('Sprawdź definicję i lata wskaźnika ludności GUS dla gmin', ['indicator', 'ludnosc']),
     'nieruchomosci': ('Pokaż zapisane transakcje mieszkań w centrum Warszawy', ['search', '--lat', '52.2297', '--lon', '21.0122', '--function', 'mieszkalna', '--limit', '2', '--scan-limit', '20']),
+    'odsetki': ('Ile odsetek za fakturę B2B na 12 300 zł z terminem 15 września, zapłaconą 20 listopada 2026?', ['calc', '12300', '--due', '2026-09-15', '--paid', '2026-11-20', '--type', 'handlowe', '--compensation']),
     'odjazdy': ('Kiedy odjeżdżają autobusy i tramwaje z Bramy Portowej w Szczecinie?', ['departures', 'szczecin', '10822', '--limit', '3']),
     'ostrzezenia-gis': ('Pokaż najnowsze ostrzeżenia produktowe GIS', ['list', '--limit', '2']),
     'otwarte-dane': ('Znajdź zbiory otwartych danych o transporcie', ['search', 'transport', '--limit', '2']),
@@ -468,6 +469,13 @@ def extra_scene(name, run):
                 ['Aktualny odpis', krs['number'] + ' · ' + krs['extracted_at']],
                 ['NIP zgodny z KRS', {True: 'Tak', False: 'Nie', None: 'Brak danych'}[match]]]
         notes = ['Potwierdzenie zapytania MF: ' + vat['requestId'] + '. Rachunku nie sprawdzano.']
+    elif name == 'odsetki':
+        title = o['amount'] + ' zł · ' + str(o['days_late']) + ' dni opóźnienia'
+        source = 'NBP — stopa referencyjna · obliczenie wg art. 4 pkt 3 i art. 10 ustawy z 8.03.2013'
+        rows = [[p['from'] + ' → ' + p['to'], str(p['rate_percent']).replace('.', ',') + '% · ' + p['interest'] + ' zł'] for p in o['periods']]
+        rows += [['Odsetki razem', o['interest'] + ' zł'],
+                 ['Rekompensata', str(o['compensation']['eur']) + ' EUR = ' + o['compensation']['pln'] + ' zł (' + o['compensation']['nbp_table'] + ')']]
+        notes = ['Szacunek, nie porada prawna. Stopa handlowa stała w półroczu; rok 365 dni.']
     elif name == 'leki':
         a = r['items'][0]; p = a['product']; title = p['name'] + ' · ' + p['strength']; source = 'RPL / URPL / CeZ'
         rows = [['Postać', p['form']], ['Substancja', p['common_name']], ['Opakowanie', ' · '.join((u['pojemnosc'] or '') + ' ' + (u['jednostkaPojemnosci'] or '') for u in a['package']['units'])], ['Ulotka', p['documents']['ulotka']]]

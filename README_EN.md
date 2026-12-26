@@ -67,6 +67,7 @@ Official open-source registry and catalog of AI agent skills tailored for the **
 | [`nbp`](skills/nbp/SKILL.md) | **Narodowy Bank Polski** `[finance]` | Average exchange rates (Tables A & B), gold prices, and tax invoice calculation according to Art. 31a Polish VAT Act. | Narodowy Bank Polski (🏛 official API) |
 | [`nfz`](skills/nfz/SKILL.md) | **NFZ Healthcare Queues (PCUŚ)** `[health]` | Official data on estimated waiting times (MRI, CT, clinics), awaiting patients count, urgent/stable cases, and radius clinic search. | National Health Fund (NFZ) (🏛 official API) |
 | [`nieruchomosci`](skills/nieruchomosci/SKILL.md) | **Property Transaction Prices** `[public_data]` | Recorded RCN sales around a location, with property types, prices, areas and ownership shares. Comparisons expose data limitations. | GUGiK / Geoportal RCN (🏛 official WFS) |
+| [`odsetki`](skills/odsetki/SKILL.md) | **Statutory & Commercial Late-Payment Interest** `[finance]` | KC late-payment, capital and B2B commercial interest from NBP reference-rate history, split into rate periods, with the art. 115 KC deadline shift and EUR 40/70/100 compensation at the NBP rate. | National Bank of Poland (🏛 official data) |
 | [`odjazdy`](skills/odjazdy/SKILL.md) | **Urban Departures** `[utilities]` | Stops and departures in Gdańsk, Poznań and Szczecin. Distinguishes real-time estimates from schedules; available features depend on the city. | ZTM Gdańsk, ZTM Poznań / PEKA, ZDiTM Szczecin (🏛 operator sources) |
 | [`ostrzezenia-gis`](skills/ostrzezenia-gis/SKILL.md) | **GIS Product Warnings** `[health]` | Browse and search published warnings and read notice text with batch details. Reports search coverage; no match is not evidence that a product is safe. | Chief Sanitary Inspectorate / gov.pl (🏛 official HTML notices) |
 | [`otwarte-dane`](skills/otwarte-dane/SKILL.md) | **Open data discovery** `[public_data]` | Datasets, resources, update dates and reuse conditions | dane.gov.pl — official API |
@@ -160,9 +161,15 @@ curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.
 # Install specific skills only (e.g. inpost, biala-lista)
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s inpost biala-lista
 
+# Pinned release with SHA-256 verification of the downloaded archive
+curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/v0.13.0/install.sh \
+  | bash -s -- --ref v0.13.0 --sha256 <sha256> biala-lista
+
 # Global install (for Google Antigravity: ~/.gemini/config/skills)
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s -- --global
 ```
+
+**Security:** [read the installer](install.sh) first, or download it and run it locally instead of piping into Bash. Without `--ref` the installer fetches `main` and prints the archive SHA-256 on stderr; with `--sha256` a mismatch installs nothing. Skills send no telemetry: each contacts only its public data source with the query parameters. [Per-skill host list and details](docs/security.md).
 
 Requirements: Bash, Python 3.8+ and curl (for remote downloads). The default target is `.claude/skills` when `.claude` exists in the current project, otherwise `.agents/skills`. Select `--claude`, `--agents` or `--dir <path>` explicitly if needed. Legacy `--global` still targets `~/.gemini/config/skills`.
 

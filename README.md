@@ -67,6 +67,7 @@ Oficjalny rejestr i katalog otwartych skilli dla agentów sztucznej inteligencji
 | [`nbp`](skills/nbp/SKILL.md) | **Narodowy Bank Polski** `[finance]` | Średnie kursy walut (tabela A i B), ceny złota oraz przeliczanie faktur walutowych na PLN wg art. 31a ustawy o VAT. | Narodowy Bank Polski (🏛 oficjalne API) |
 | [`nfz`](skills/nfz/SKILL.md) | **NFZ Kolejki i Czas Oczekiwania (PCUŚ)** `[health]` | Oficjalne dane o czasie oczekiwania na świadczenia (rezonans, tomografia, poradnie), liczba oczekujących, tryb stabilny i pilny oraz wyszukiwanie placówek w promieniu km. | Narodowy Fundusz Zdrowia (🏛 oficjalne API) |
 | [`nieruchomosci`](skills/nieruchomosci/SKILL.md) | **Ceny transakcyjne nieruchomości** `[public_data]` | Transakcje RCN w wybranej okolicy; rodzaj nieruchomości, ceny, powierzchnie i udziały. Porównania z jawnymi ograniczeniami danych. | GUGiK / Geoportal RCN (🏛 oficjalna usługa WFS) |
+| [`odsetki`](skills/odsetki/SKILL.md) | **Odsetki ustawowe i w transakcjach handlowych** `[finance]` | Odsetki za opóźnienie (KC), kapitałowe i w transakcjach handlowych z historii stóp NBP, z podziałem na okresy, przesunięciem terminu z dnia wolnego (art. 115 KC) i rekompensatą 40/70/100 EUR po kursie NBP. | Narodowy Bank Polski (🏛 oficjalne dane) |
 | [`odjazdy`](skills/odjazdy/SKILL.md) | **Odjazdy komunikacji miejskiej** `[utilities]` | Przystanki i odjazdy w Gdańsku, Poznaniu i Szczecinie. Rozróżnia prognozy na żywo od rozkładu; zakres danych zależy od miasta. | ZTM Gdańsk, ZTM Poznań / PEKA, ZDiTM Szczecin (🏛 źródła operatorów) |
 | [`ostrzezenia-gis`](skills/ostrzezenia-gis/SKILL.md) | **Ostrzeżenia GIS** `[health]` | Przeglądanie i wyszukiwanie opublikowanych ostrzeżeń oraz odczyt treści z danymi partii. Wynik podaje zakres przeszukanych komunikatów; brak trafienia nie potwierdza bezpieczeństwa produktu. | GIS / gov.pl (🏛 oficjalne komunikaty HTML) |
 | [`otwarte-dane`](skills/otwarte-dane/SKILL.md) | **Wyszukiwarka danych** `[public_data]` | Zbiory, zasoby, daty i warunki ponownego wykorzystania | dane.gov.pl — oficjalne API |
@@ -147,18 +148,24 @@ python3 scripts/cli.py info krs
 
 ### 1. Automatyczny instalator (zalecany)
 
-Zainstaluj wszystkie lub wybrane skille jednym poleceniem:
+Zacznij od jednego skilla, którego potrzebujesz:
 
 ```bash
+# Instalacja wybranych skilli (zalecane: tylko te, których używasz)
+curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s biala-lista krs
+
+# Instalacja przypiętego wydania ze sprawdzeniem sumy SHA-256 archiwum
+curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/v0.13.0/install.sh \
+  | bash -s -- --ref v0.13.0 --sha256 <sha256> biala-lista
+
 # Instalacja wszystkich skilli w bieżącym projekcie
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash
-
-# Instalacja tylko wybranego skilla (np. inpost, biala-lista)
-curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s inpost biala-lista
 
 # Instalacja globalna (dla Google Antigravity: ~/.gemini/config/skills)
 curl -fsSL https://raw.githubusercontent.com/b44x/ai-polish-skills/main/install.sh | bash -s -- --global
 ```
+
+**Bezpieczeństwo:** [zobacz kod instalatora](install.sh) przed uruchomieniem albo pobierz go i uruchom lokalnie zamiast potoku `| bash`. Bez `--ref` instalator pobiera gałąź `main` i wypisuje na stderr sumę SHA-256 archiwum; z `--sha256` przy niezgodności nic nie instaluje. Skille nie wysyłają telemetrii — każdy łączy się tylko z publicznym źródłem danych, przesyłając parametry zapytania. [Lista hostów dla każdego skilla i szczegóły](docs/security.md).
 
 Wymagania: Bash, Python 3.8+ i curl (przy pobieraniu z sieci). Domyślny katalog to `.claude/skills`, gdy w bieżącym projekcie istnieje `.claude`; w przeciwnym razie `.agents/skills`. Możesz wybrać `--claude`, `--agents` albo `--dir <ścieżka>`. Historyczne `--global` nadal wskazuje `~/.gemini/config/skills`.
 

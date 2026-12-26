@@ -1,6 +1,6 @@
 # Polskie Skille — complete catalogue demo
 
-The published MP4 and GIF cover the **26 skills from v0.13.0** in alphabetical order and run for approximately **3 min 15 s**. The corresponding observations were captured on 2026-11-13. The capture manifest also includes the live `kontrahent` scene for the next render. Each run retains its own capture time.
+The published MP4 and GIF cover the **26 skills from v0.13.0** in alphabetical order and run for approximately **3 min 15 s**. The corresponding observations were captured on 2026-11-13. The capture manifest also includes the live `kontrahent` and `odsetki` scenes for the next render. Each run retains its own capture time.
 
 | File | Purpose |
 |---|---|

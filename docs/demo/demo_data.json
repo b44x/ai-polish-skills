@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T21:59:32+00:00",
+  "generatedAt": "2026-12-25T02:38:15+00:00",
   "complete": true,
   "note": "Real skill output; each run retains its own capturedAt timestamp. Regenerate with python3 docs/demo/capture.py.",
   "scenes": [
@@ -2190,6 +2190,97 @@
         ]
       },
       "footer": "Źródło: ZDiTM Szczecin"
+    },
+    {
+      "id": "odsetki",
+      "skill": "odsetki",
+      "question": "Ile odsetek za fakturę B2B na 12 300 zł z terminem 15 września, zapłaconą 20 listopada 2026?",
+      "source": "NBP — stopa referencyjna · obliczenie wg art. 4 pkt 3 i art. 10 ustawy z 8.03.2013",
+      "sourceShort": "NBP — stopa referencyjna · obliczenie wg art. 4 pkt 3 i art. 10 ustawy z 8.03.2013",
+      "runs": [
+        {
+          "command": [
+            "python3",
+            "skills/odsetki/scripts/odsetki.py",
+            "calc",
+            "12300",
+            "--due",
+            "2026-09-15",
+            "--paid",
+            "2026-11-20",
+            "--type",
+            "handlowe",
+            "--compensation"
+          ],
+          "exitCode": 0,
+          "durationMs": 1971,
+          "attempts": 1,
+          "capturedAt": "2026-12-25T02:38:15+00:00",
+          "output": {
+            "source": "NBP — stopa referencyjna; przepisy: art. 359, 481 KC, ustawa z 8.03.2013 (art. 4 pkt 3, art. 10)",
+            "source_url": "https://static.nbp.pl/dane/stopy/stopy_procentowe_archiwum.xml",
+            "type": "handlowe",
+            "amount": "12300.00",
+            "due_date": "2026-09-15",
+            "effective_due_date": "2026-09-15",
+            "due_date_shifted": false,
+            "paid_date": "2026-11-20",
+            "day_basis": "365",
+            "rates_known_until": "2026-03-05",
+            "periods": [
+              {
+                "from": "2026-09-16",
+                "to": "2026-11-20",
+                "days": 66,
+                "rate_percent": 13.75,
+                "reference_rate_percent": 3.75,
+                "margin_pp": 10.0,
+                "reference_rate_as_of": "2026-07-01",
+                "interest": "305.82"
+              }
+            ],
+            "days_late": 66,
+            "interest": "305.82",
+            "total": "12605.82",
+            "notes": [
+              "Rok liczony jako 365 dni (powszechna praktyka); użyj --day-basis actual dla 366 dni w latach przestępnych.",
+              "Odsetki zaokrąglane do grosza w każdym okresie; suma to suma okresów.",
+              "Do umów zawartych przed 2020-01-01 stosuje się ref + 8 pp; podaj --contract-date, jeśli umowa jest starsza.",
+              "Bez wpłat częściowych i bez kapitalizacji; odsetki od kwoty głównej."
+            ],
+            "compensation": {
+              "eur": 70,
+              "eur_pln_mid": 4.3264,
+              "nbp_table": "168/A/NBP/2026",
+              "rate_date": "2026-08-31",
+              "pln": "302.85",
+              "basis": "art. 10 ust. 1 ustawy z 8.03.2013: kurs średni NBP z ostatniego dnia roboczego miesiąca poprzedzającego miesiąc, w którym świadczenie stało się wymagalne",
+              "source_url": "https://api.nbp.pl/api/exchangerates/rates/a/eur/2026-08-17/2026-08-31/?format=json"
+            }
+          }
+        }
+      ],
+      "card": {
+        "title": "12300.00 zł · 66 dni opóźnienia",
+        "rows": [
+          [
+            "2026-09-16 → 2026-11-20",
+            "13,75% · 305.82 zł"
+          ],
+          [
+            "Odsetki razem",
+            "305.82 zł"
+          ],
+          [
+            "Rekompensata",
+            "70 EUR = 302.85 zł (168/A/NBP/2026)"
+          ]
+        ],
+        "notes": [
+          "Szacunek, nie porada prawna. Stopa handlowa stała w półroczu; rok 365 dni."
+        ]
+      },
+      "footer": "Źródło: NBP — stopa referencyjna · obliczenie wg art. 4 pkt 3 i art. 10 ustawy z 8.03.2013"
     },
     {
       "id": "ostrzezenia-gis",
