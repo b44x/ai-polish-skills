@@ -98,5 +98,4 @@ here, so this table cannot silently fall behind the code.
 
 ## Reporting a vulnerability
 
-Please open a private security advisory on GitHub
-(`Security` → `Report a vulnerability`) rather than a public issue.
+See [SECURITY.md](../SECURITY.md).
